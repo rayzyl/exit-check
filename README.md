@@ -106,3 +106,8 @@ assets/         图标
 ## License
 
 [MIT](LICENSE)。本项目不包含 mihomo 内核二进制；mihomo 由 Clash Verge 提供或用户自行放置，遵循其各自许可证（mihomo 为 GPL-3.0）。
+
+## 更新日志
+
+- **v1.1.1** — 修复探测实例的节点域名解析：改用 DoH（dns.alidns.com / doh.pub / 223.5.5.5）并设置 `proxy-server-nameserver`，解决部分网络下 UDP 53 被拦导致所有节点「超时」的问题
+- **v1.1.0** — 首个公开版本：Clash Verge mihomo 内核探测、Clash Verge 订阅导入、真实出口 IP / 归属 / 延迟 / Google 判定

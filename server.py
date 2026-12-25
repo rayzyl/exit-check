@@ -226,7 +226,7 @@ class Handler(BaseHTTPRequestHandler):
                 "coreOk": os.path.exists(probe.CORE),
                 "core": probe.CORE,
                 "coreKind": probe.CORE_KIND,
-                "version": "1.1",
+                "version": "1.1.1",
             })
         if path == "/api/clash/profiles":
             return self._send_json(_clash_profiles())

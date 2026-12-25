@@ -695,9 +695,13 @@ def build_mihomo_config(node: dict, port: int) -> dict:
         "log-level": "error",
         "ipv6": False,
         "dns": {
-            "enable": True, "ipv6": False, "enhanced-mode": "normal",
-            "default-nameserver": ["223.5.5.5", "119.29.29.29"],
-            "nameserver": ["223.5.5.5", "119.29.29.29"],
+            "enable": True, "ipv6": False, "enhanced-mode": "normal", "use-hosts": True,
+            "default-nameserver": ["system", "223.5.5.5", "119.29.29.29"],
+            # 节点域名解析走 DoH，避免 UDP 53 被拦导致 "dns resolve failed"
+            "nameserver": ["https://223.5.5.5/dns-query", "https://doh.pub/dns-query",
+                           "https://dns.alidns.com/dns-query"],
+            "proxy-server-nameserver": ["https://doh.pub/dns-query", "https://dns.alidns.com/dns-query",
+                                        "tls://223.5.5.5", "https://223.5.5.5/dns-query"],
         },
         "proxies": [proxy],
         "proxy-groups": [{"name": "PROBE", "type": "select", "proxies": [pname]}],
