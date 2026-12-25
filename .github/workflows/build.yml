@@ -1,0 +1,50 @@
+name: Build release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements-build.txt
+
+      - name: Build EXE
+        run: >
+          pyinstaller --noconfirm --clean --onedir --noconsole
+          --name ExitCheck
+          --icon assets/icon.ico
+          --add-data "index.html;."
+          app.py
+
+      - name: Package release
+        shell: pwsh
+        run: |
+          Copy-Item README.md dist/ExitCheck/README.md
+          Copy-Item LICENSE dist/ExitCheck/LICENSE
+          Compress-Archive -Path dist/ExitCheck -DestinationPath ExitCheck-win64.zip -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ExitCheck-win64
+          path: ExitCheck-win64.zip
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ExitCheck-win64.zip
+          generate_release_notes: true
