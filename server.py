@@ -226,7 +226,7 @@ class Handler(BaseHTTPRequestHandler):
                 "coreOk": os.path.exists(probe.CORE),
                 "core": probe.CORE,
                 "coreKind": probe.CORE_KIND,
-                "version": "1.1.1",
+                "version": "1.1.2",
             })
         if path == "/api/clash/profiles":
             return self._send_json(_clash_profiles())
@@ -275,6 +275,10 @@ class Handler(BaseHTTPRequestHandler):
             except Exception as e:
                 return self._send_json({"error": str(e) or "请求无效"}, 400)
         self._send_json({"error": "not found"}, 404)
+
+
+def make_server(port: int) -> Server:
+    return Server(("127.0.0.1", port), Handler)
 
 
 def main():

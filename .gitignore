@@ -11,3 +11,6 @@ venv/
 .vscode/
 .DS_Store
 *.zip
+ExitCheck-win64/
+_e.txt
+_o.txt
