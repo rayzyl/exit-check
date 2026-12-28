@@ -109,6 +109,8 @@ assets/         图标
 
 ## 更新日志
 
+- **v1.1.4** — 不再自动拉起默认浏览器（避免 Edge 的“管理员权限冲突”提示，点 Yes 会重启 Edge 并关掉已打开的标签页）；启动后地址自动复制到剪贴板，在控制窗口点「在浏览器打开」或把地址粘到浏览器即可
+- **v1.1.3** — 界面改用 Edge 的独立 app 窗口（独立 profile）打开，不再借用你正在用的 Edge 实例，避免 “existing instance is running with elevated privileges” 的重启提示（点 Yes 会关掉你已打开的标签页）；控制窗口按钮改为「打开窗口」
 - **v1.1.2** — 桌面模式：双击 EXE 后会显示一个小的控制窗口（打开浏览器 / 复制地址 / 退出）；已有实例在运行时再次双击会直接打开浏览器，不再重复启动多个服务
 - **v1.1.1** — 修复探测实例的节点域名解析：改用 DoH（dns.alidns.com / doh.pub / 223.5.5.5）并设置 `proxy-server-nameserver`，解决部分网络下 UDP 53 被拦导致所有节点「超时」的问题
 - **v1.1.0** — 首个公开版本：Clash Verge mihomo 内核探测、Clash Verge 订阅导入、真实出口 IP / 归属 / 延迟 / Google 判定
